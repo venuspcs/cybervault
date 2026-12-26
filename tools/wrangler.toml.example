@@ -1,0 +1,9 @@
+name = "cybervault-bug-relay"
+main = "bug-relay-worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_REPO = "venuspcs/cybervault-bugs"
+
+# Set secret via: wrangler secret put GITHUB_TOKEN
+# Route in Cloudflare Dashboard: bugs.veteranprepper.org/api/cybervault/bug-report

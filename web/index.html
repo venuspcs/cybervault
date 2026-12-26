@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>CyberVault — Free Encrypted Backup</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="brand-group">
+      <span class="brand-icon" aria-hidden="true">&#9670;</span>
+      <div>
+        <div class="brand-title">CyberVault <span id="hdr-version" class="ver-badge">v…</span> <span class="free-badge">Free Edition</span></div>
+        <div class="brand-sub">Encrypted backup and restore by VeteranPrepper</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="pill-priv" class="pill pill-muted">Checking access…</span>
+      <label class="theme-label" for="theme-select">Theme</label>
+      <select id="theme-select" class="theme-select" aria-label="Theme">
+        <option value="system">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <button id="btn-open-bug-modal" class="btn btn-secondary" type="button">Report a Bug</button>
+      <span class="topbar-sep" aria-hidden="true"></span>
+      <div class="power-group" role="group" aria-label="CyberVault app controls">
+        <button id="btn-restart" class="btn btn-secondary btn-power" type="button" title="Restart CyberVault and reload this page" aria-label="Restart CyberVault"><span class="power-icon" aria-hidden="true">&#8635;</span> Restart</button>
+        <button id="btn-shutdown" class="btn btn-power btn-shutdown" type="button" title="Shut down CyberVault and close this tab" aria-label="Shut down CyberVault"><span class="power-icon" aria-hidden="true">&#9211;</span> Shutdown</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="app-shell" class="shell">
+    <nav class="sidebar" aria-label="CyberVault sections">
+      <button class="nav-btn" data-tab="backup" type="button"><span aria-hidden="true">&#128190;</span> Backup &amp; Restore</button>
+      <button class="nav-btn" data-tab="bookmarks" type="button"><span aria-hidden="true">&#128278;</span> Browser Bookmarks</button>
+      <button class="nav-btn" data-tab="switch" type="button"><span aria-hidden="true">&#128260;</span> Switch to Cyberdeck OS</button>
+      <button class="nav-btn" data-tab="dashboard" type="button"><span aria-hidden="true">&#128202;</span> 3-2-1 Health</button>
+      <button class="nav-btn" data-tab="scanner" type="button"><span aria-hidden="true">&#128269;</span> AI Drive Scanner</button>
+      <button class="nav-btn" data-tab="targets" type="button"><span aria-hidden="true">&#128451;</span> Targets (USB/NAS/Cloud)</button>
+      <button class="nav-btn" data-tab="optical" type="button"><span aria-hidden="true">&#128191;</span> Optical (DVD/Blu-ray)</button>
+      <button class="nav-btn" data-tab="mount" type="button"><span aria-hidden="true">&#128421;</span> Virtual Drive Mount</button>
+      <button class="nav-btn" data-tab="recovery" type="button"><span aria-hidden="true">&#128273;</span> Recovery Sheet (QR)</button>
+      <button class="nav-btn" data-tab="schedules" type="button"><span aria-hidden="true">&#128339;</span> Schedules</button>
+      <button class="nav-btn" data-tab="about" type="button"><span aria-hidden="true">&#8505;</span> About</button>
+    </nav>
+
+    <main class="content" id="main" tabindex="-1">
+      <section id="tab-backup" class="tab-panel hidden" aria-labelledby="h-backup">
+        <div class="panel-head"><h1 id="h-backup">Backup &amp; Restore</h1></div>
+        <p class="lead">CyberVault encrypts your files with AES-256-GCM and stores them on a USB drive, NAS, or any folder you choose.</p>
+        <div class="cards-2">
+          <div class="card">
+            <h2>&#128190; Run Encrypted Backup</h2>
+            <label class="field-label" for="bk-vault-dir">Vault destination folder</label>
+            <div class="path-row">
+              <input id="bk-vault-dir" type="text" placeholder="/media/usb/MyCyberVault">
+              <button class="btn btn-secondary btn-browse" type="button" data-browse-for="bk-vault-dir" data-vault="1" aria-label="Browse for the vault folder or vault.json">Browse…</button>
+            </div>
+          <p class="helper vault-note">Select the main vault folder containing vault.json (or pick vault.json directly).</p>
+            <label class="field-label" for="bk-vault-name">Vault name</label>
+            <input id="bk-vault-name" type="text" value="Primary Encrypted Vault">
+            <label class="field-label" for="bk-passphrase">Encryption passphrase</label>
+            <div class="pw-row">
+              <input id="bk-passphrase" type="password" autocomplete="new-password" placeholder="Strong passphrase">
+              <button class="btn btn-secondary pw-toggle" type="button" data-pw-for="bk-passphrase" aria-pressed="false" aria-label="Show passphrase" title="Show passphrase"><span class="pw-eye" aria-hidden="true">&#128065;</span> <span class="pw-toggle-text">Show</span></button>
+            </div>
+            <label class="field-label" for="bk-passphrase-confirm">Confirm passphrase</label>
+            <div class="pw-row">
+              <input id="bk-passphrase-confirm" type="password" autocomplete="new-password" placeholder="Type the same passphrase again" aria-describedby="bk-passphrase-match">
+              <button class="btn btn-secondary pw-toggle" type="button" data-pw-for="bk-passphrase-confirm" aria-pressed="false" aria-label="Show confirm passphrase" title="Show passphrase"><span class="pw-eye" aria-hidden="true">&#128065;</span> <span class="pw-toggle-text">Show</span></button>
+            </div>
+            <p id="bk-passphrase-match" class="pw-match" role="status" aria-live="polite"></p>
+            <p class="helper">Keep this passphrase safe. Without it, only your Emergency Recovery Key opens the vault.</p>
+            <label class="field-label" for="bk-target">Backup target (optional)</label>
+            <select id="bk-target"><option value="">Vault destination folder above</option></select>
+            <label class="field-label" for="bk-mode">Backup mode</label>
+            <select id="bk-mode">
+              <option value="continuous">Continuous incremental</option>
+              <option value="versioned">Versioned snapshots</option>
+            </select>
+            <p id="bk-mode-note" class="helper">Continuous Incremental starts after 3 full backups: the first run makes full backup 1 of 3 (Slot A), the second makes full backup 2 of 3 (Slot B), and the third makes full backup 3 of 3 (Slot C). After that, each incremental pass cycles through Slot A, Slot B, and Slot C in turn, so two slots always stay untouched as clean rollback copies.</p>
+            <fieldset class="folder-picks">
+              <legend>Personal folders</legend>
+              <div class="chips" id="bk-folder-chips"></div>
+            </fieldset>
+            <label class="field-label" for="bk-sources">Source paths (one per line)</label>
+            <div class="path-row">
+              <textarea id="bk-sources" rows="4" placeholder="/home/user/Documents"></textarea>
+              <button class="btn btn-secondary btn-browse" type="button" data-browse-for="bk-sources" data-multi="1" aria-label="Browse for a folder">Browse…</button>
+            </div>
+            <label class="check-row"><input type="checkbox" id="bk-bookmarks"> <span>&#128278; Also back up browser bookmarks (Chrome, Chromium, Brave, Edge, Firefox, CyberSurf)</span></label>
+            <label class="check-row"><input type="checkbox" id="bk-autoverify" checked> <span>Verify every chunk (SHA-256 + decrypt) after the backup</span></label>
+            <div class="btn-row"><button id="btn-run-backup" class="btn btn-primary" type="button">Start Encrypted Backup</button></div>
+            <pre id="bk-output" class="code-out hidden" role="status"></pre>
+          </div>
+
+          <div class="card">
+            <h2>&#128737; Verify &amp; Restore</h2>
+            <label class="field-label" for="rs-vault-dir">Vault folder</label>
+            <div class="path-row">
+              <input id="rs-vault-dir" type="text" placeholder="/media/usb/MyCyberVault">
+              <button class="btn btn-secondary btn-browse" type="button" data-browse-for="rs-vault-dir" data-vault="1" aria-label="Browse for the vault folder or vault.json">Browse…</button>
+            </div>
+          <p class="helper vault-note">Select the main vault folder containing vault.json (or pick vault.json directly).</p>
+            <label class="field-label" for="rs-passphrase">Passphrase or Recovery Key (CVRK-…)</label>
+            <div class="pw-row">
+              <input id="rs-passphrase" type="password" autocomplete="off">
+              <button class="btn btn-secondary pw-toggle" type="button" data-pw-for="rs-passphrase" aria-pressed="false" aria-label="Show passphrase" title="Show passphrase"><span class="pw-eye" aria-hidden="true">&#128065;</span> <span class="pw-toggle-text">Show</span></button>
+            </div>
+            <label class="field-label" for="rs-snap-id">Snapshot</label>
+            <div class="inline-row">
+              <select id="rs-snap-id"><option value="">Latest snapshot</option></select>
+              <button id="btn-list-snaps" class="btn btn-secondary" type="button">List Snapshots</button>
+            </div>
+            <label class="field-label" for="rs-dest-dir">Restore destination folder</label>
+            <div class="path-row">
+              <input id="rs-dest-dir" type="text" placeholder="/home/user/Restored">
+              <button class="btn btn-secondary btn-browse" type="button" data-browse-for="rs-dest-dir" aria-label="Browse for a folder">Browse…</button>
+            </div>
+            <p id="rs-dest-hint" class="helper hidden"><span id="rs-dest-hint-text"></span> <button id="btn-use-original" class="btn-link hidden" type="button">Use original location</button></p>
+            <label class="field-label" for="rs-conflict">When a file already exists</label>
+            <select id="rs-conflict">
+              <option value="skip">Keep my existing file (skip) — safest</option>
+              <option value="keep-both">Keep both (save the restored copy beside it)</option>
+              <option value="overwrite">Replace my existing file</option>
+              <option value="newest">Keep newest file (replace only if backup is newer)</option>
+            </select>
+            <div class="btn-row">
+              <button id="btn-verify-vault" class="btn btn-secondary" type="button">Verify Integrity</button>
+              <button id="btn-preview-restore" class="btn btn-secondary" type="button">Preview Restore</button>
+              <button id="btn-restore-vault" class="btn btn-primary" type="button">Decrypt &amp; Restore</button>
+            </div>
+            <pre id="rs-output" class="code-out hidden" role="status"></pre>
+            <div id="rs-preview" class="table-wrap hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-bookmarks" class="tab-panel hidden" aria-labelledby="h-bm">
+        <div class="panel-head"><h1 id="h-bm">Browser Bookmarks</h1><button id="btn-bm-detect" class="btn btn-secondary" type="button">Detect Browsers Again</button></div>
+        <p class="lead">CyberVault finds bookmark files for Chrome, Chromium, Brave, Edge, Firefox, and CyberSurf on Windows and Linux, and stores them inside your encrypted vault.</p>
+        <div class="cards-2">
+          <div class="card">
+            <h2>&#128278; Back Up Bookmarks</h2>
+            <div id="bm-profiles" class="profile-list"><p class="muted">Looking for browser profiles…</p></div>
+            <label class="field-label" for="bm-vault-dir">Vault folder</label>
+            <div class="path-row">
+              <input id="bm-vault-dir" type="text" placeholder="/media/usb/MyCyberVault">
+              <button class="btn btn-secondary btn-browse" type="button" data-browse-for="bm-vault-dir" data-vault="1" aria-label="Browse for the vault folder or vault.json">Browse…</button>
+            </div>
+          <p class="helper vault-note">Select the main vault folder containing vault.json (or pick vault.json directly).</p>
+            <label class="field-label" for="bm-passphrase">Vault passphrase</label>
+            <div class="pw-row">
+              <input id="bm-passphrase" type="password" autocomplete="off">
+              <button class="btn btn-secondary pw-toggle" type="button" data-pw-for="bm-passphrase" aria-pressed="false" aria-label="Show passphrase" title="Show passphrase"><span class="pw-eye" aria-hidden="true">&#128065;</span> <span class="pw-toggle-text">Show</span></button>
+            </div>
+            <div class="btn-row"><button id="btn-bm-backup" class="btn btn-primary" type="button">Back Up Selected Bookmarks</button></div>
+            <pre id="bm-backup-output" class="code-out hidden" role="status"></pre>
+          </div>
+          <div class="card">
+            <h2>&#9851; Restore Bookmarks</h2>
+            <label class="field-label" for="bmr-vault-dir">Vault folder</label>
+            <div class="path-row">
+              <input id="bmr-vault-dir" type="text" placeholder="/media/usb/MyCyberVault">
+              <button class="btn btn-secondary btn-browse" type="button" data-browse-for="bmr-vault-dir" data-vault="1" aria-label="Browse for the vault folder or vault.json">Browse…</button>
+            </div>
+          <p class="helper vault-note">Select the main vault folder containing vault.json (or pick vault.json directly).</p>
+            <label class="field-label" for="bmr-passphrase">Passphrase or Recovery Key</label>
+            <div class="pw-row">
+              <input id="bmr-passphrase" type="password" autocomplete="off">
+              <button class="btn btn-secondary pw-toggle" type="button" data-pw-for="bmr-passphrase" aria-pressed="false" aria-label="Show passphrase" title="Show passphrase"><span class="pw-eye" aria-hidden="true">&#128065;</span> <span class="pw-toggle-text">Show</span></button>
+            </div>
+            <label class="field-label" for="bmr-mode">Restore to</label>
+            <select id="bmr-mode">
+              <option value="profiles">My browser profiles on this computer</option>
+              <option value="folder">A folder (to import yourself)</option>
+            </select>
+            <label class="field-label" for="bmr-dest">Folder (only for “A folder”)</label>
+            <div class="path-row">
+              <input id="bmr-dest" type="text" placeholder="/home/user/Restored-Bookmarks">
+              <button class="btn btn-secondary btn-browse" type="button" data-browse-for="bmr-dest" aria-label="Browse for a folder">Browse…</button>
+            </div>
+            <label class="field-label" for="bmr-conflict">When a bookmark file already exists</label>
+            <select id="bmr-conflict">
+              <option value="skip">Keep my current bookmarks (skip) — safest</option>
+              <option value="keep-both">Keep both (save the restored copy beside it)</option>
+              <option value="overwrite">Replace (CyberVault first saves a safety copy)</option>
+              <option value="newest">Keep newest file (replace only if backup is newer)</option>
+            </select>
+            <p class="helper">Close your browsers before you restore bookmarks, so they do not overwrite the restored files.</p>
+            <div class="btn-row">
+              <button id="btn-bm-preview" class="btn btn-secondary" type="button">Preview Bookmark Restore</button>
+              <button id="btn-bm-restore" class="btn btn-primary" type="button">Restore Bookmarks</button>
+            </div>
+            <pre id="bm-restore-output" class="code-out hidden" role="status"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-switch" class="tab-panel hidden" aria-labelledby="h-switch">
+        <div class="panel-head"><h1 id="h-switch">Switch to Cyberdeck OS</h1></div>
+        <div class="cards-2">
+          <div class="card guide">
+            <h2>&#128214; How to move from Windows to Cyberdeck OS</h2>
+            <ol class="steps">
+              <li><strong>On Windows:</strong> plug in an external USB drive and open CyberVault.</li>
+              <li><strong>Back up your files:</strong> on Backup &amp; Restore, choose the USB drive as the vault folder, tick Documents, Pictures, Music, Videos, Desktop, and Downloads, and tick “Also back up browser bookmarks”.</li>
+              <li><strong>Check the backup:</strong> select Verify Integrity and confirm that the vault reports healthy.</li>
+              <li><strong>Save your Recovery Sheet:</strong> print the Emergency Recovery Sheet or store it somewhere safe.</li>
+              <li><strong>Install Cyberdeck OS</strong> from the official Cyberdeck OS download on veteranprepper.org.</li>
+              <li><strong>On Cyberdeck OS:</strong> open CyberVault (it comes free), plug in the same USB drive, and open this Switch to Cyberdeck OS view.</li>
+              <li><strong>Preview first:</strong> select Preview Restore to see exactly where every file and bookmark goes.</li>
+              <li><strong>Restore:</strong> select Restore to My Home Folders. CyberVault places Documents, Pictures, Music, Videos, Desktop, and Downloads into the matching folders in your home, and puts bookmarks back into the matching browser.</li>
+            </ol>
+            <p class="helper">CyberVault never replaces a file you already have unless you choose “Replace”. The safe default keeps your existing files.</p>
+          </div>
+          <div class="card">
+            <h2>&#128260; Restore a Windows Backup into Linux</h2>
+            <label class="field-label" for="sw-vault-dir">Vault folder on the USB drive</label>
+            <div class="path-row">
+              <input id="sw-vault-dir" type="text" placeholder="/media/usb/MyCyberVault">
+              <button class="btn btn-secondary btn-browse" type="button" data-browse-for="sw-vault-dir" data-vault="1" aria-label="Browse for the vault folder or vault.json">Browse…</button>
+            </div>
+          <p class="helper vault-note">Select the main vault folder containing vault.json (or pick vault.json directly).</p>
+            <label class="field-label" for="sw-passphrase">Passphrase or Recovery Key</label>
+            <div class="pw-row">
+              <input id="sw-passphrase" type="password" autocomplete="off">
+              <button class="btn btn-secondary pw-toggle" type="button" data-pw-for="sw-passphrase" aria-pressed="false" aria-label="Show passphrase" title="Show passphrase"><span class="pw-eye" aria-hidden="true">&#128065;</span> <span class="pw-toggle-text">Show</span></button>
+            </div>
+            <label class="field-label" for="sw-snap">Snapshot ID (blank = latest)</label>
+            <input id="sw-snap" type="text" placeholder="active or snap-…">
+            <label class="field-label" for="sw-home">Destination home folder (blank = your home)</label>
+            <div class="path-row">
+              <input id="sw-home" type="text" placeholder="/home/user">
+              <button class="btn btn-secondary btn-browse" type="button" data-browse-for="sw-home" aria-label="Browse for a folder">Browse…</button>
+            </div>
+            <label class="field-label" for="sw-conflict">When a file already exists</label>
+            <select id="sw-conflict">
+              <option value="skip">Keep my existing file (skip) — safest</option>
+              <option value="keep-both">Keep both (save the restored copy beside it)</option>
+              <option value="overwrite">Replace my existing file</option>
+              <option value="newest">Keep newest file (replace only if backup is newer)</option>
+            </select>
+            <label class="field-label" for="sw-bookmarks">Bookmarks</label>
+            <select id="sw-bookmarks">
+              <option value="profiles">Put them back into my browser profiles</option>
+              <option value="folder">Save them to a folder in my home</option>
+              <option value="skip">Do not restore bookmarks</option>
+            </select>
+            <div class="btn-row">
+              <button id="btn-sw-preview" class="btn btn-secondary" type="button">Preview Restore</button>
+              <button id="btn-sw-restore" class="btn btn-primary" type="button">Restore to My Home Folders</button>
+            </div>
+            <pre id="sw-output" class="code-out hidden" role="status"></pre>
+            <div id="sw-preview" class="table-wrap hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-dashboard" class="tab-panel hidden" aria-labelledby="h-dash">
+        <div class="panel-head">
+          <h1 id="h-dash">3-2-1 Backup Health</h1>
+          <button id="btn-refresh-health" class="btn btn-secondary" type="button">Refresh</button>
+        </div>
+        <div id="health-banner" class="health-banner health-yellow">
+          <div>
+            <div class="health-label">OVERALL 3-2-1 STATUS</div>
+            <div id="health-status-text" class="health-big">Loading…</div>
+          </div>
+          <div id="health-score-badge" class="score-circle">--</div>
+        </div>
+        <div class="cards-3">
+          <div class="card"><div class="card-kicker">3 COPIES</div><div id="rule3-val" class="card-val">--</div><div class="card-note">Primary PC + at least 2 backup vaults</div></div>
+          <div class="card"><div class="card-kicker">2 MEDIA TYPES</div><div id="rule2-val" class="card-val">--</div><div class="card-note">For example USB + NAS, or USB + optical/cloud</div></div>
+          <div class="card"><div class="card-kicker">1 OFFSITE / UNPLUGGED</div><div id="rule1-val" class="card-val">--</div><div class="card-note">Cloud, or an unplugged USB / Blu-ray in a safe place</div></div>
+        </div>
+        <div class="card">
+          <h2>Drive Alerts &amp; Recommendations</h2>
+          <ul id="health-alerts" class="clean-list"></ul>
+        </div>
+        <div class="card">
+          <h2>Recent Job History</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Time (UTC)</th><th>Type</th><th>Status</th><th>Summary</th><th>Duration</th></tr></thead>
+              <tbody id="history-tbody"><tr><td colspan="5" class="muted">No jobs yet. Run a backup to see it here.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-scanner" class="tab-panel hidden" aria-labelledby="h-scan">
+        <div class="panel-head"><h1 id="h-scan">Local AI Drive Scanner</h1></div>
+        <div class="card">
+          <div class="form-grid">
+            <div>
+              <label class="field-label" for="scan-roots">Folders / drives to scan (one per line, blank = auto-detect)</label>
+              <div class="path-row">
+                <textarea id="scan-roots" rows="3" placeholder="/home/user/Documents"></textarea>
+                <button class="btn btn-secondary btn-browse" type="button" data-browse-for="scan-roots" data-multi="1" aria-label="Browse for a folder">Browse…</button>
+              </div>
+            </div>
+            <div>
+              <span class="field-label">Optional local Ollama refinement</span>
+              <label class="check-row"><input type="checkbox" id="scan-ollama"> <span>Use local Ollama (127.0.0.1:11434) if it runs</span></label>
+              <p class="helper">The built-in classifier works fully offline. It skips OS binaries, caches, temp files, .git, and node_modules.</p>
+              <button id="btn-run-scan" class="btn btn-primary" type="button">Run AI Drive Scan</button>
+            </div>
+          </div>
+        </div>
+        <div id="scan-summary" class="cards-4 hidden"></div>
+        <div id="scan-results-card" class="card hidden">
+          <div class="panel-head">
+            <h2>Classified Files (<span id="scan-count">0</span> kept, <span id="scan-skipped">0</span> junk skipped)</h2>
+            <button id="btn-send-to-backup" class="btn btn-primary" type="button">Use Selected for Backup</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Use</th><th>Category</th><th>Priority</th><th>File</th><th>Size</th><th>Signal</th></tr></thead>
+              <tbody id="scan-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-targets" class="tab-panel hidden" aria-labelledby="h-tg">
+        <div class="panel-head">
+          <h1 id="h-tg">Backup Targets (USB, NAS, Cloud)</h1>
+          <button id="btn-refresh-targets" class="btn btn-secondary" type="button">Detect Drives</button>
+        </div>
+        <div class="cards-2">
+          <div class="card">
+            <h2>Add / Test Target</h2>
+            <label class="field-label" for="tg-name">Target name</label>
+            <input id="tg-name" type="text" placeholder="Backup USB / Synology NAS / Google Drive">
+            <label class="field-label" for="tg-type">Target type</label>
+            <select id="tg-type">
+              <option value="usb">External USB Drive</option>
+              <option value="nas">Universal NAS Array (any OS/NAS)</option>
+              <option value="cloud">Online Cloud Storage</option>
+              <option value="local">Local Storage</option>
+              <option value="optical">Optical Disc Archive</option>
+            </select>
+            <div id="cloud-setup" class="cloud-setup hidden">
+              <label class="field-label" for="cloud-service">Cloud service</label>
+              <select id="cloud-service"><option value="">Choose a cloud service…</option></select>
+              <div id="cloud-rclone" class="notice hidden" role="status"></div>
+              <div id="cloud-existing" class="cloud-existing hidden">
+                <p class="field-label" id="cloud-existing-label">Accounts already set up on this computer</p>
+                <div id="cloud-existing-list" class="cloud-remote-list" role="group" aria-labelledby="cloud-existing-label"></div>
+              </div>
+              <label class="field-label" for="cloud-folder">Folder in the cloud (optional)</label>
+              <input id="cloud-folder" type="text" placeholder="CyberVault">
+              <div id="cloud-creds" class="cloud-creds hidden"></div>
+              <div class="btn-row" id="cloud-actions">
+                <button id="btn-cloud-connect" class="btn btn-primary hidden" type="button">Connect</button>
+                <button id="btn-cloud-cancel" class="btn btn-secondary hidden" type="button">Cancel sign-in</button>
+              </div>
+              <div id="cloud-status" class="cloud-status hidden" role="status" aria-live="polite">
+                <span id="cloud-status-dot" class="status-dot" aria-hidden="true"></span>
+                <span id="cloud-status-text"></span>
+                <a id="cloud-signin-link" class="btn btn-secondary hidden" href="#" target="_blank" rel="noopener noreferrer">Open sign-in page</a>
+              </div>
+            </div>
+            <label class="field-label" for="tg-proto">Protocol</label>
+            <select id="tg-proto">
+              <option value="usb">USB / Local Path</option>
+              <option value="smb">SMB / CIFS</option>
+              <option value="nfs">NFS</option>
+              <option value="sftp">SFTP / SSH</option>
+              <option value="webdav">WebDAV (HTTPS PQ-TLS 1.3)</option>
+              <option value="gdrive">Google Drive</option>
+              <option value="onedrive">OneDrive</option>
+              <option value="dropbox">Dropbox</option>
+              <option value="s3">Amazon S3</option>
+              <option value="b2">Backblaze B2</option>
+              <option value="box">Box</option>
+              <option value="pcloud">pCloud</option>
+              <option value="yandex">Yandex Disk</option>
+              <option value="hidrive">HiDrive</option>
+              <option value="r2">Cloudflare R2</option>
+              <option value="wasabi">Wasabi</option>
+              <option value="s3compat">Other S3-compatible storage</option>
+            </select>
+            <label class="field-label" for="tg-path">Path or endpoint URL</label>
+            <div class="path-row">
+              <input id="tg-path" type="text" placeholder="/media/usb/vault or https://nas.local/dav">
+              <button class="btn btn-secondary btn-browse" type="button" data-browse-for="tg-path" aria-label="Browse for a folder">Browse…</button>
+            </div>
+            <label class="field-label" for="tg-host">NAS host (for SMB/NFS/SFTP)</label>
+            <input id="tg-host" type="text" placeholder="192.168.1.50">
+            <div class="btn-row">
+              <button id="btn-test-target" class="btn btn-secondary" type="button">Test Connection</button>
+              <button id="btn-save-target" class="btn btn-primary" type="button">Save Target</button>
+            </div>
+            <pre id="tg-output" class="code-out hidden" role="status"></pre>
+          </div>
+          <div class="card">
+            <h2>Configured Targets &amp; Detected USB Drives</h2>
+            <div id="detected-drives" class="muted"></div>
+            <ul id="targets-list" class="clean-list"><li class="muted">No targets yet. Add one on the left.</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-optical" class="tab-panel hidden" aria-labelledby="h-opt">
+        <div class="panel-head"><h1 id="h-opt">Optical Media (DVD / Blu-ray Multi-Disc ISO)</h1></div>
+        <div class="card">
+          <p class="muted">CyberVault creates encrypted, multi-disc ISO 9660 images and bundles the self-contained <strong>CyberVault-Restore</strong> portable tool onto Disc 1.</p>
+          <label class="field-label" for="opt-vault-dir">Source encrypted vault folder</label>
+          <div class="path-row">
+            <input id="opt-vault-dir" type="text" placeholder="/path/to/vault">
+            <button class="btn btn-secondary btn-browse" type="button" data-browse-for="opt-vault-dir" data-vault="1" aria-label="Browse for the vault folder or vault.json">Browse…</button>
+          </div>
+          <p class="helper vault-note">Select the main vault folder containing vault.json (or pick vault.json directly).</p>
+          <label class="field-label" for="opt-out-dir">ISO output folder</label>
+          <div class="path-row">
+            <input id="opt-out-dir" type="text" placeholder="/path/to/isos">
+            <button class="btn btn-secondary btn-browse" type="button" data-browse-for="opt-out-dir" aria-label="Browse for a folder">Browse…</button>
+          </div>
+          <label class="field-label" for="opt-preset">Media preset</label>
+          <select id="opt-preset">
+            <option value="dvd">DVD-R (4.7 GB)</option>
+            <option value="bd-r">Blu-ray BD-R (25 GB)</option>
+            <option value="bd-dl">Blu-ray BD-DL (50 GB)</option>
+            <option value="custom">Custom Size (MB)</option>
+          </select>
+          <label class="field-label" for="opt-label">Volume label</label>
+          <input id="opt-label" type="text" value="CYBERVAULT">
+          <div class="btn-row"><button id="btn-build-iso" class="btn btn-primary" type="button">Build Multi-Disc ISO Images</button></div>
+          <pre id="opt-output" class="code-out hidden" role="status"></pre>
+        </div>
+      </section>
+
+      <section id="tab-mount" class="tab-panel hidden" aria-labelledby="h-mt">
+        <div class="panel-head"><h1 id="h-mt">File Manager Integration (Virtual Drive Mount)</h1></div>
+        <div class="card">
+          <p class="muted">CyberVault shares your encrypted vault as a local WebDAV drive: <code>/active/</code> is <strong>read/write</strong>, while <code>/snapshots/</code> stays <strong>strictly read-only</strong> for ransomware protection.</p>
+          <label class="field-label" for="mt-vault-dir">Vault folder</label>
+          <div class="path-row">
+            <input id="mt-vault-dir" type="text" placeholder="/path/to/vault">
+            <button class="btn btn-secondary btn-browse" type="button" data-browse-for="mt-vault-dir" data-vault="1" aria-label="Browse for the vault folder or vault.json">Browse…</button>
+          </div>
+          <p class="helper vault-note">Select the main vault folder containing vault.json (or pick vault.json directly).</p>
+          <label class="field-label" for="mt-passphrase">Passphrase or Recovery Key</label>
+          <div class="pw-row">
+            <input id="mt-passphrase" type="password" autocomplete="off">
+            <button class="btn btn-secondary pw-toggle" type="button" data-pw-for="mt-passphrase" aria-pressed="false" aria-label="Show passphrase" title="Show passphrase"><span class="pw-eye" aria-hidden="true">&#128065;</span> <span class="pw-toggle-text">Show</span></button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-mount" class="btn btn-primary" type="button">Mount Virtual Drive</button>
+            <button id="btn-unmount" class="btn btn-secondary" type="button">Unmount</button>
+          </div>
+          <pre id="mt-output" class="code-out hidden" role="status"></pre>
+        </div>
+      </section>
+
+      <section id="tab-recovery" class="tab-panel hidden" aria-labelledby="h-rc">
+        <div class="panel-head"><h1 id="h-rc">Printable Emergency Recovery Sheet (Offline QR Code)</h1></div>
+        <div class="card">
+          <label class="field-label" for="rc-vault-dir">Vault folder</label>
+          <div class="path-row">
+            <input id="rc-vault-dir" type="text" placeholder="/path/to/vault">
+            <button class="btn btn-secondary btn-browse" type="button" data-browse-for="rc-vault-dir" data-vault="1" aria-label="Browse for the vault folder or vault.json">Browse…</button>
+          </div>
+          <p class="helper vault-note">Select the main vault folder containing vault.json (or pick vault.json directly).</p>
+          <label class="field-label" for="rc-passphrase">Passphrase</label>
+          <div class="pw-row">
+            <input id="rc-passphrase" type="password" autocomplete="off">
+            <button class="btn btn-secondary pw-toggle" type="button" data-pw-for="rc-passphrase" aria-pressed="false" aria-label="Show passphrase" title="Show passphrase"><span class="pw-eye" aria-hidden="true">&#128065;</span> <span class="pw-toggle-text">Show</span></button>
+          </div>
+          <div class="btn-row"><button id="btn-gen-sheet" class="btn btn-primary" type="button">Generate Printable Recovery Sheet</button></div>
+          <div id="rc-preview" class="recovery-preview hidden"></div>
+        </div>
+      </section>
+
+      <section id="tab-schedules" class="tab-panel hidden" aria-labelledby="h-sc">
+        <div class="panel-head"><h1 id="h-sc">Backup &amp; Verification Schedules</h1></div>
+        <div class="card">
+          <label class="field-label" for="sc-name">Schedule name</label>
+          <input id="sc-name" type="text" placeholder="Nightly Immutable Snapshot">
+          <label class="field-label" for="sc-vault">Vault folder</label>
+          <div class="path-row">
+            <input id="sc-vault" type="text" placeholder="/media/usb/vault">
+            <button class="btn btn-secondary btn-browse" type="button" data-browse-for="sc-vault" data-vault="1" aria-label="Browse for the vault folder or vault.json">Browse…</button>
+          </div>
+          <p class="helper vault-note">Select the main vault folder containing vault.json (or pick vault.json directly).</p>
+          <span class="field-label">Job type, mode, and interval</span>
+          <div class="btn-row">
+            <select id="sc-type" aria-label="Job type"><option value="backup">Backup</option><option value="verify">Integrity Verify</option></select>
+            <select id="sc-mode" aria-label="Mode"><option value="versioned">Versioned Immutable</option><option value="continuous">Continuous Incremental</option></select>
+            <select id="sc-interval" aria-label="Interval">
+              <option value="60">Every Hour</option>
+              <option value="1440" selected>Daily</option>
+              <option value="10080">Weekly</option>
+            </select>
+          </div>
+          <div class="btn-row"><button id="btn-save-sched" class="btn btn-primary" type="button">Save Schedule</button></div>
+          <ul id="sched-list" class="clean-list"><li class="muted">No schedules yet.</li></ul>
+        </div>
+      </section>
+
+      <section id="tab-about" class="tab-panel hidden" aria-labelledby="h-about">
+        <div class="panel-head"><h1 id="h-about">About CyberVault</h1></div>
+        <div class="card about-card">
+          <p class="about-hero">&#128274; <strong>CyberVault <span id="about-version">v…</span> — Free Edition</strong></p>
+          <p>CyberVault is a free, encrypted backup and restore app from VeteranPrepper. It protects your documents, pictures, music, videos, desktop, downloads, and browser bookmarks with AES-256-GCM encryption, and it works fully offline.</p>
+          <h2>What CyberVault does</h2>
+          <ul class="feature-list">
+            <li>&#128190; Encrypted backups to USB drives, NAS, optical discs, and cloud storage, with deduplication and compression</li>
+            <li>&#128278; Browser bookmark backup and restore for Chrome, Chromium, Brave, Edge, Firefox, and CyberSurf</li>
+            <li>&#128260; Switch to Cyberdeck OS: restore a Windows backup into your Linux home folders, with a preview and safe conflict choices</li>
+            <li>&#128737; Versioned immutable snapshots, integrity checks, and a portable restore tool inside every vault</li>
+            <li>&#128273; Printable Emergency Recovery Sheet with an offline QR code</li>
+            <li>&#128202; 3-2-1 backup health dashboard and schedules</li>
+          </ul>
+          <div id="about-details" class="about-details"></div>
+          <p class="why-free-line">CyberVault is free for everyone — <a href="https://www.veteranprepper.org/p/why-its-free.html" target="_blank" rel="noopener noreferrer">see why it’s free</a>.</p>
+          <div class="btn-row"><button id="btn-about-continue" class="btn btn-primary" type="button">Go to Backup &amp; Restore</button></div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <p>CyberVault is free for everyone — <a href="https://www.veteranprepper.org/p/why-its-free.html" target="_blank" rel="noopener noreferrer">see why it’s free</a>.</p>
+      </footer>
+    </main>
+  </div>
+
+  <a id="why-free-fab" class="why-free-fab" href="https://www.veteranprepper.org/p/why-its-free.html" target="_blank" rel="noopener noreferrer">Why it’s free</a>
+
+  <div id="bug-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bug-modal-title">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h2 id="bug-modal-title">Report a Bug to VeteranPrepper</h2>
+        <button id="btn-close-bug-modal" class="btn btn-secondary" type="button" aria-label="Close bug report">Close</button>
+      </div>
+      <p class="muted">Reports travel securely over TLS 1.3 (X25519MLKEM768) to our private bug tracker. CyberVault redacts passphrases, recovery keys (<code>CVRK-…</code>), tokens, and local usernames automatically.</p>
+      <label class="field-label" for="bug-title">Title</label>
+      <input id="bug-title" type="text" placeholder="Short summary of the issue">
+      <label class="field-label" for="bug-category">Category</label>
+      <select id="bug-category">
+        <option value="Backup">Backup</option>
+        <option value="Restore">Restore</option>
+        <option value="Bookmarks">Bookmarks</option>
+        <option value="Switch to Cyberdeck OS">Switch to Cyberdeck OS</option>
+        <option value="Scanner">Scanner</option>
+        <option value="Virtual Drive">Virtual Drive</option>
+        <option value="Optical">Optical</option>
+        <option value="UI">UI</option>
+        <option value="Other">Other</option>
+      </select>
+      <label class="field-label" for="bug-desc">Description</label>
+      <textarea id="bug-desc" rows="3" placeholder="What happens, and what do you expect?"></textarea>
+      <label class="field-label" for="bug-steps">Steps to reproduce</label>
+      <textarea id="bug-steps" rows="2" placeholder="1. …"></textarea>
+      <label class="field-label" for="bug-email">Contact email (optional)</label>
+      <input id="bug-email" type="text" placeholder="you@example.com">
+      <label class="check-row"><input type="checkbox" id="bug-diag" checked> <span>Include sanitized diagnostics (app version, OS/arch, Go version, scrubbed logs)</span></label>
+      <div class="btn-row">
+        <button id="btn-submit-bug" class="btn btn-primary" type="button">Submit Bug Report</button>
+        <button id="btn-export-bug" class="btn btn-secondary" type="button">Export Sanitized Bug Bundle</button>
+      </div>
+      <pre id="bug-output" class="code-out hidden" role="status"></pre>
+    </div>
+  </div>
+
+
+  <div id="folder-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="folder-modal-title">
+    <div class="modal-card folder-card">
+      <h2 id="folder-modal-title">Choose a folder</h2>
+      <div id="folder-dep" class="notice hidden" role="status"></div>
+      <div class="folder-places" id="folder-places" aria-label="Places"></div>
+      <div class="inline-row folder-path-row">
+        <button id="folder-up" class="btn btn-secondary" type="button" aria-label="Go to the parent folder">Up</button>
+        <input id="folder-current" type="text" aria-label="Current folder">
+        <button id="folder-go" class="btn btn-secondary" type="button">Go</button>
+      </div>
+      <ul id="folder-list" class="folder-list" aria-label="Folders"></ul>
+      <div class="btn-row">
+        <button id="folder-choose" class="btn btn-primary" type="button">Use this folder</button>
+        <button id="folder-cancel" class="btn btn-secondary" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <div id="system-overlay" class="system-overlay hidden" role="alertdialog" aria-modal="true" aria-live="assertive" aria-labelledby="system-overlay-title">
+    <div class="system-card">
+      <div id="system-overlay-icon" class="system-icon" aria-hidden="true">&#8635;</div>
+      <h1 id="system-overlay-title">Restarting CyberVault…</h1>
+      <p id="system-overlay-text">CyberVault is restarting. This page reloads by itself in a moment.</p>
+      <div id="system-overlay-actions" class="btn-row hidden">
+        <button id="btn-overlay-reload" class="btn btn-primary" type="button">Reload page</button>
+      </div>
+      <p class="why-free-line">CyberVault is free for everyone — <a href="https://www.veteranprepper.org/p/why-its-free.html" target="_blank" rel="noopener noreferrer">see why it’s free</a>.</p>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
