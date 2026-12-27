@@ -1,5 +1,7 @@
 # CyberVault 1.0.0
 
+> **[💖 Help me keep this free - Sponsor Now →](https://github.com/sponsors/venuspcs)**
+
 **Free encrypted backup and restore suite** by VeteranPrepper.
 
 CyberVault is free for everyone. Read why here: [Why It's Free!](https://www.veteranprepper.org/p/why-its-free.html)
