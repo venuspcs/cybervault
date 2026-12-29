@@ -27,18 +27,33 @@
   function show(el, text) { el.classList.remove("hidden"); el.textContent = text; }
 
   // Theme: system (default), light, dark
-  const themeSel = $("theme-select");
-  function applyTheme(t) {
-    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
-    else document.documentElement.removeAttribute("data-theme");
-    try { localStorage.setItem("cybervault-theme", t); } catch (e) {}
-    themeSel.value = (t === "light" || t === "dark") ? t : "system";
+  const themeBtn = $("theme-toggle");
+  function currentTheme() {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "light" || attr === "dark") return attr;
+    return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
   }
-  try { themeSel.value = localStorage.getItem("cybervault-theme") || "system"; } catch (e) {}
-  themeSel.addEventListener("change", () => {
-    applyTheme(themeSel.value);
-    api("/api/prefs", { method: "POST", body: JSON.stringify({ theme: themeSel.value }) }).catch(() => {});
-  });
+  function syncThemeBtn() {
+    if (!themeBtn) return;
+    const lbl = currentTheme() === "light" ? "Dark Mode" : "Light Mode";
+    themeBtn.textContent = lbl;
+    themeBtn.setAttribute("aria-label", "Switch to " + lbl);
+    themeBtn.title = "Switch to " + lbl;
+  }
+  function applyTheme(t) {
+    const mode = (t === "light" || t === "dark") ? t : currentTheme();
+    document.documentElement.setAttribute("data-theme", mode);
+    try { localStorage.setItem("cybervault-theme", mode); } catch (e) {}
+    syncThemeBtn();
+  }
+  applyTheme((() => { try { return localStorage.getItem("cybervault-theme"); } catch (e) { return null; } })());
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = currentTheme() === "light" ? "dark" : "light";
+      applyTheme(next);
+      api("/api/prefs", { method: "POST", body: JSON.stringify({ theme: next }) }).catch(() => {});
+    });
+  }
 
   function showTab(tabName) {
     document.querySelectorAll(".tab-panel").forEach((el) => el.classList.add("hidden"));
