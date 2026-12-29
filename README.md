@@ -1,4 +1,4 @@
-# CyberVault 1.0.0
+# CyberVault 1.1.0
 
 > **[💖 Help me keep this free - Sponsor Now →](https://github.com/sponsors/venuspcs)**
 
@@ -29,11 +29,11 @@ Get the packages from the [latest release](https://github.com/venuspcs/cybervaul
 
 | File | For |
 | --- | --- |
-| `cybervault_1.0.0_amd64.deb` | Debian, Ubuntu and Cyberdeck OS on x86-64 (installs a menu entry) |
-| `CyberVault-1.0.0-linux-x86_64.tar.gz` | Linux x86-64, portable |
-| `CyberVault-1.0.0-linux-arm64.tar.gz` | Linux ARM64, portable |
-| `CyberVault-1.0.0-windows-x64.zip` | Windows x64 |
-| `CyberVault-1.0.0-windows-arm64.zip` | Windows ARM64 |
+| `cybervault_1.1.0_amd64.deb` | Debian, Ubuntu and Cyberdeck OS on x86-64 (installs a menu entry) |
+| `CyberVault-1.1.0-linux-x86_64.tar.gz` | Linux x86-64, portable |
+| `CyberVault-1.1.0-linux-arm64.tar.gz` | Linux ARM64, portable |
+| `CyberVault-1.1.0-windows-x64.zip` | Windows x64 |
+| `CyberVault-1.1.0-windows-arm64.zip` | Windows ARM64 |
 | `SHA256SUMS.txt` | SHA-256 checksums |
 
 ## Verify your download
@@ -42,14 +42,14 @@ Get the packages from the [latest release](https://github.com/venuspcs/cybervaul
 sha256sum -c SHA256SUMS.txt --ignore-missing
 ```
 
-On Windows, compare with `Get-FileHash .\CyberVault-1.0.0-windows-x64.zip`.
+On Windows, compare with `Get-FileHash .\CyberVault-1.1.0-windows-x64.zip`.
 
 ## Install and run
 
 ### Debian package (needs an admin password)
 
 ```sh
-sudo apt install ./cybervault_1.0.0_amd64.deb
+sudo apt install ./cybervault_1.1.0_amd64.deb
 ```
 
 Then open **CyberVault** from the application menu, or run `cybervault`.
@@ -57,8 +57,8 @@ Then open **CyberVault** from the application menu, or run `cybervault`.
 ### Linux portable
 
 ```sh
-tar -xzf CyberVault-1.0.0-linux-x86_64.tar.gz
-cd CyberVault-1.0.0-linux-x86_64
+tar -xzf CyberVault-1.1.0-linux-x86_64.tar.gz
+cd CyberVault-1.1.0-linux-x86_64
 ./launch-cybervault.sh
 ```
 
@@ -84,3 +84,9 @@ bash tools/build-release.sh
 CyberVault is free for everyone. Read why here: [Why It's Free!](https://www.veteranprepper.org/p/why-its-free.html)
 
 Website: https://www.veteranprepper.org
+
+## Screenshots (Design Playbook v1.1.0)
+
+| Light Mode | Dark Mode |
+| --- | --- |
+| ![CyberVault Light Mode](docs/screenshots/design-playbook-gate/main-light-1280.png) | ![CyberVault Dark Mode](docs/screenshots/design-playbook-gate/main-dark-1280.png) |
